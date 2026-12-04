@@ -1,0 +1,306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 224 71% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 9% 46%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 220 9% 46%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 262 83% 58%;
+    --radius: 0.75rem;
+    --chart-1: 262 83% 58%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 224 71% 4%;
+    --sidebar-primary: 262 83% 58%;
+    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 220 9% 46%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 262 83% 58%;
+  }
+
+  .dark {
+    --background: 240 6% 10%;
+    --foreground: 0 0% 98%;
+    --card: 240 5% 15%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 5% 15%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 240 5% 50%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 4% 20%;
+    --muted-foreground: 240 4% 65%;
+    --accent: 240 4% 20%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4% 20%;
+    --input: 240 4% 20%;
+    --ring: 240 5% 50%;
+    
+    --sidebar-background: 240 5% 15%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 240 5% 50%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4% 25%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 240 4% 20%;
+    --sidebar-ring: 240 5% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-gradient-to-br from-slate-50 via-white to-blue-50/30 text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    min-height: 100vh;
+  }
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+code {
+  font-family: 'Source Code Pro', monospace;
+}
+
+/* Hide Next.js Development Tools Widget */
+nextjs-portal {
+  display: none !important;
+}
+
+/* Neon Glow Effects for Lifecycle Status */
+@keyframes neon-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* Text truncation utilities */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Beautiful card enhancements */
+.card-enhanced {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.03),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-enhanced::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.6s ease;
+}
+
+.card-enhanced:hover::before {
+  left: 100%;
+}
+
+.card-enhanced:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+    0 0 20px rgba(102, 126, 234, 0.1);
+}
+
+/* Gradient text effects */
+.gradient-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Beautiful button effects */
+.btn-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px 0 rgba(102, 126, 234, 0.3);
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 25px 0 rgba(102, 126, 234, 0.5);
+}
+
+/* Smooth page transitions */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Minimal, professional scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 3px;
+  transition: all 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.5);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Force visible scrollbars for table container */
+.table-scroll-container {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.5) rgba(226, 232, 240, 0.3);
+}
+
+.table-scroll-container::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+  display: block !important;
+}
+
+.table-scroll-container::-webkit-scrollbar-track {
+  background: rgba(226, 232, 240, 0.3);
+  border-radius: 6px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+  border-radius: 6px;
+  border: 2px solid rgba(226, 232, 240, 0.3);
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+.table-scroll-container::-webkit-scrollbar-corner {
+  background: rgba(226, 232, 240, 0.3);
+}
+
+/* Floating elements */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.glow-red {
+  animation: neon-pulse 2s ease-in-out infinite;
+  box-shadow: 
+    0 0 5px rgba(239, 68, 68, 0.4),
+    0 0 10px rgba(239, 68, 68, 0.4),
+    0 0 15px rgba(239, 68, 68, 0.4),
+    0 0 20px rgba(239, 68, 68, 0.4),
+    inset 0 0 5px rgba(239, 68, 68, 0.2);
+}
+
+.glow-green {
+  animation: neon-pulse 2s ease-in-out infinite;
+  box-shadow: 
+    0 0 5px rgba(34, 197, 94, 0.4),
+    0 0 10px rgba(34, 197, 94, 0.4),
+    0 0 15px rgba(34, 197, 94, 0.4),
+    0 0 20px rgba(34, 197, 94, 0.4),
+    inset 0 0 5px rgba(34, 197, 94, 0.2);
+}
+
+.glow-orange {
+  animation: neon-pulse 2s ease-in-out infinite;
+  box-shadow: 
+    0 0 5px rgba(249, 115, 22, 0.4),
+    0 0 10px rgba(249, 115, 22, 0.4),
+    0 0 15px rgba(249, 115, 22, 0.4),
+    0 0 20px rgba(249, 115, 22, 0.4),
+    inset 0 0 5px rgba(249, 115, 22, 0.2);
+}
+
+.glow-yellow {
+  animation: neon-pulse 2s ease-in-out infinite;
+  box-shadow: 
+    0 0 5px rgba(234, 179, 8, 0.4),
+    0 0 10px rgba(234, 179, 8, 0.4),
+    0 0 15px rgba(234, 179, 8, 0.4),
+    0 0 20px rgba(234, 179, 8, 0.4),
+    inset 0 0 5px rgba(234, 179, 8, 0.2);
+}
+
+.glow-blue {
+  animation: neon-pulse 2s ease-in-out infinite;
+  box-shadow: 
+    0 0 5px rgba(59, 130, 246, 0.4),
+    0 0 10px rgba(59, 130, 246, 0.4),
+    0 0 15px rgba(59, 130, 246, 0.4),
+    0 0 20px rgba(59, 130, 246, 0.4),
+    inset 0 0 5px rgba(59, 130, 246, 0.2);
+}
+
+.glow-gray {
+  animation: neon-pulse 2s ease-in-out infinite;
+  box-shadow: 
+    0 0 5px rgba(107, 114, 128, 0.4),
+    0 0 10px rgba(107, 114, 128, 0.4),
+    0 0 15px rgba(107, 114, 128, 0.4),
+    0 0 20px rgba(107, 114, 128, 0.4),
+    inset 0 0 5px rgba(107, 114, 128, 0.2);
+}
