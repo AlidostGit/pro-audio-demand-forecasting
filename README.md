@@ -5,9 +5,6 @@ The database-backed API and deployment configuration are not included. The
 frontend still expects an API for authentication and data, so those features
 are unavailable without a replacement backend.
 
-The source is being reviewed for confidential data and is not ready to publish.
-Keep the repository private until that review and credential rotation are complete.
-
 ## Forecasting engine
 
 Install the dependencies in `backend/requirements.txt`, then run:
