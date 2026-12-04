@@ -27,7 +27,7 @@ import { apiFetch } from '@/lib/apiBase';
 
 const chartConfig = {
   actualSales: { label: "Historical Sales", color: "#2563eb" },
-  forecastSales: { label: "Enhanced MT Engine V8.5.8 Forecast", color: "#dc2626" },
+  forecastSales: { label: "Enhanced Demand Forecast Engine V8.5.8 Forecast", color: "#dc2626" },
   enhancedArea: { label: "Enhanced Forecast Zone", color: "#f59e0b" },
 };
 
@@ -136,17 +136,17 @@ export default function ForecastVsActualChart({ refreshKey }: ForecastVsActualCh
             </div>
             <Badge variant="secondary" className="bg-blue-100 text-blue-800 border-blue-200">
               <Zap className="h-3 w-3 mr-1" />
-              Enhanced MT Engine V8.5.8
+              Enhanced Demand Forecast Engine V8.5.8
             </Badge>
           </CardTitle>
           <CardDescription>
-            Historical sales compared with Enhanced MT Engine V8.5.8 predictions
+            Historical sales compared with Enhanced Demand Forecast Engine V8.5.8 predictions
           </CardDescription>
         </CardHeader>
         <CardContent className="flex items-center justify-center h-[400px]">
           <div className="flex flex-col items-center gap-3">
             <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
-            <span className="text-muted-foreground font-medium">Loading Enhanced MT Engine V8.5.8 forecast comparison...</span>
+            <span className="text-muted-foreground font-medium">Loading Enhanced Demand Forecast Engine V8.5.8 forecast comparison...</span>
             <span className="text-xs text-blue-600">Analyzing historical data and predictions</span>
           </div>
         </CardContent>
@@ -165,18 +165,18 @@ export default function ForecastVsActualChart({ refreshKey }: ForecastVsActualCh
             </div>
             <Badge variant="secondary" className="bg-blue-100 text-blue-800 border-blue-200">
               <Zap className="h-3 w-3 mr-1" />
-              Enhanced MT Engine V8.5.8
+              Enhanced Demand Forecast Engine V8.5.8
             </Badge>
           </CardTitle>
           <CardDescription>
-            Historical sales compared with Enhanced MT Engine V8.5.8 predictions
+            Historical sales compared with Enhanced Demand Forecast Engine V8.5.8 predictions
           </CardDescription>
         </CardHeader>
         <CardContent className="flex items-center justify-center h-[400px]">
           <div className="flex flex-col items-center gap-3 text-center">
             <AlertCircle className="h-8 w-8 text-amber-500" />
-            <span className="text-destructive font-medium">{error || 'No Enhanced MT Engine V8.5.8 forecast comparison data available'}</span>
-            <span className="text-xs text-muted-foreground">Please check if the Enhanced MT Engine has generated forecasts</span>
+            <span className="text-destructive font-medium">{error || 'No Enhanced Demand Forecast Engine V8.5.8 forecast comparison data available'}</span>
+            <span className="text-xs text-muted-foreground">Please check if the Enhanced Demand Forecast Engine has generated forecasts</span>
           </div>
         </CardContent>
       </Card>
@@ -196,11 +196,11 @@ export default function ForecastVsActualChart({ refreshKey }: ForecastVsActualCh
           </div>
           <Badge variant="secondary" className="bg-blue-100 text-blue-800 border-blue-200">
             <Zap className="h-3 w-3 mr-1" />
-            Enhanced MT Engine V8.5.8
+            Enhanced Demand Forecast Engine V8.5.8
           </Badge>
         </CardTitle>
         <CardDescription className="flex items-center justify-between">
-          <span>Historical sales compared with Enhanced MT Engine V8.5.8 predictions</span>
+          <span>Historical sales compared with Enhanced Demand Forecast Engine V8.5.8 predictions</span>
           <div className="flex items-center gap-2">
             {trend.isPositive ? (
               <TrendingUp className="h-4 w-4 text-emerald-600" />
@@ -280,7 +280,7 @@ export default function ForecastVsActualChart({ refreshKey }: ForecastVsActualCh
                                 style={{ backgroundColor: entry.color }}
                               />
                               <span className="text-sm text-gray-600 dark:text-gray-400">
-                                {entry.dataKey === 'actualSales' ? 'Historical Sales' : 'Enhanced MT Engine V8.5.8'}
+                                {entry.dataKey === 'actualSales' ? 'Historical Sales' : 'Enhanced Demand Forecast Engine V8.5.8'}
                               </span>
                             </div>
                             <span className="font-medium text-gray-900 dark:text-gray-100">
@@ -310,7 +310,7 @@ export default function ForecastVsActualChart({ refreshKey }: ForecastVsActualCh
                 stroke="#dc2626" 
                 strokeWidth={4}
                 strokeDasharray="8 4"
-                name="Enhanced MT Engine V8.5.8"
+                name="Enhanced Demand Forecast Engine V8.5.8"
                 connectNulls={false}
                 dot={{ fill: '#dc2626', strokeWidth: 2, r: 5, stroke: '#ffffff' }}
                 activeDot={{ r: 7, fill: '#dc2626', strokeWidth: 2, stroke: '#ffffff' }}

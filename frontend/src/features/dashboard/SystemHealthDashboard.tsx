@@ -93,7 +93,7 @@ const SystemHealthDashboard: React.FC<SystemHealthDashboardProps> = ({ enhancedM
               <TooltipContent className="max-w-xs">
                 <div className="space-y-2">
                   <p className="font-semibold">Overall Quality Calculation:</p>
-                  <p>Percentage of forecasts rated as "Excellent" or "Good" by Enhanced MT Engine V8.5.8</p>
+                  <p>Percentage of forecasts rated as "Excellent" or "Good" by Enhanced Demand Forecast Engine V8.5.8</p>
                   <p><span className="font-medium">Formula:</span> (Excellent + Good) / Total Forecasts × 100%</p>
                   <p><span className="font-medium">Excellent:</span> MAPE ≤ 10% & Pattern Confidence ≥ 80%</p>
                   <p><span className="font-medium">Good:</span> MAPE ≤ 20% & Pattern Confidence ≥ 60%</p>
@@ -256,7 +256,7 @@ const SystemHealthDashboard: React.FC<SystemHealthDashboardProps> = ({ enhancedM
               <TooltipContent className="max-w-xs">
                 <div className="space-y-2">
                   <p className="font-semibold">Quality Score Calculation:</p>
-                  <p>Composite score from Enhanced MT Engine V8.5.8 combining multiple accuracy metrics</p>
+                  <p>Composite score from Enhanced Demand Forecast Engine V8.5.8 combining multiple accuracy metrics</p>
                   <p><span className="font-medium">Components:</span></p>
                   <ul className="text-sm space-y-1">
                     <li>• MAPE (Mean Absolute Percentage Error) - 40%</li>
@@ -414,7 +414,7 @@ const SystemHealthDashboard: React.FC<SystemHealthDashboardProps> = ({ enhancedM
                 <div className="flex items-center justify-center mb-3">
                   <Shield className="h-6 w-6 text-green-600 mr-2" />
                   <div className="text-lg font-bold text-gray-800 flex items-center gap-1">
-                    Enhanced MT Engine V8.5.8 Performance
+                    Enhanced Demand Forecast Engine V8.5.8 Performance
                     <Info className="h-4 w-4 text-gray-500" />
                   </div>
                 </div>
@@ -442,7 +442,7 @@ const SystemHealthDashboard: React.FC<SystemHealthDashboardProps> = ({ enhancedM
             </TooltipTrigger>
             <TooltipContent className="max-w-sm">
               <div className="space-y-2">
-                <p className="font-semibold">Enhanced MT Engine V8.5.8 Overview:</p>
+                <p className="font-semibold">Enhanced Demand Forecast Engine V8.5.8 Overview:</p>
                 <p>Next-generation forecasting engine with advanced machine learning algorithms and enhanced accuracy metrics</p>
                 <p><span className="font-medium">Key Features:</span></p>
                 <ul className="text-sm space-y-1">

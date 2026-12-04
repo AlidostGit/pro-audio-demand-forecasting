@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-Enhanced MT Engine V8.5.8 with Category-Based New Product Forecasting
+Demand Forecast Engine V8.5.8 with Category-Based New Product Forecasting
 Integration of L1/L2/L3 hierarchy forecasting for new products
 """
 
-from .mt_engine_v858 import MTDemandForecastingV858Enhanced
+from .demand_forecast_engine_v858 import DemandForecastEngineV858Enhanced
 from .category_forecaster import CategoryBasedForecaster
 import pandas as pd
 import logging
 from typing import Dict, List, Any
 
 
-class MTDemandForecastingV858CategoryEnhanced(MTDemandForecastingV858Enhanced):
+class DemandForecastEngineV858CategoryEnhanced(DemandForecastEngineV858Enhanced):
     """
     Enhanced forecasting engine with category-based new product forecasting
     """
@@ -258,7 +258,7 @@ def main():
     """Test the enhanced category-based forecasting"""
     import argparse
     
-    parser = argparse.ArgumentParser(description='MT Demand Forecasting with Category Enhancement')
+    parser = argparse.ArgumentParser(description='Demand Forecasting with Category Enhancement')
     parser.add_argument('--test-categories', action='store_true', help='Test category-based forecasting')
     
     args = parser.parse_args()
@@ -278,7 +278,7 @@ def main():
         })
         
         # Initialize enhanced forecaster
-        forecaster = MTDemandForecastingV858CategoryEnhanced(test_mode=True, input_data=test_data)
+        forecaster = DemandForecastEngineV858CategoryEnhanced(test_mode=True, input_data=test_data)
         
         # Run forecasting
         try:

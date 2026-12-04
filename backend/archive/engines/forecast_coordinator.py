@@ -22,7 +22,7 @@ from datetime import datetime, timedelta
 import logging
 
 # Import existing forecast engine
-from .mt_engine_v858 import MTDemandForecastingV858Enhanced
+from .demand_forecast_engine_v858 import DemandForecastEngineV858Enhanced
 
 logger = logging.getLogger(__name__)
 
@@ -47,7 +47,7 @@ class DualForecastCoordinator:
         """
         if not capacity_config:
             raise ValueError("A capacity configuration must be supplied")
-        self.mt_engine = MTDemandForecastingV858Enhanced()
+        self.demand_forecast_engine = DemandForecastEngineV858Enhanced()
         self.capacity_config = capacity_config
     
     def generate_dual_forecasts(
@@ -151,7 +151,7 @@ class DualForecastCoordinator:
         horizon: int
     ) -> Tuple[pd.DataFrame, Dict]:
         """
-        Generate unconstrained demand forecast using existing MT Engine.
+        Generate unconstrained demand forecast using existing Demand Forecast Engine.
         
         Args:
             sku_data: Historical demand data (includes backorders)
@@ -159,11 +159,11 @@ class DualForecastCoordinator:
             horizon: Forecast horizon
             
         Returns:
-            Tuple of (forecast DataFrame, raw MT Engine result dict)
+            Tuple of (forecast DataFrame, raw Demand Forecast Engine result dict)
         """
         try:
-            # Use existing MT Engine v858 for statistical forecasting
-            forecast_result = self.mt_engine.process_sku(
+            # Use existing Demand Forecast Engine v858 for statistical forecasting
+            forecast_result = self.demand_forecast_engine.process_sku(
                 sku_code=sku,
                 sku_data=sku_data
             )

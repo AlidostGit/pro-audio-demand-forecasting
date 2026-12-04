@@ -22,7 +22,7 @@ import {
 import { apiFetch } from '@/lib/apiBase';
 
 interface QualityMetricsData {
-  // Enhanced MT Engine V8.5.8 Metrics
+  // Enhanced Demand Forecast Engine V8.5.8 Metrics
   totalSKUs: number;
   qaFlaggedCount: number;
   qaFlaggedPercentage: number;
@@ -35,7 +35,7 @@ interface QualityMetricsData {
   qualityScore: number;
   generatedAt: string;
   
-  // Enhanced Metrics from MT Engine V8.5.8
+  // Enhanced Metrics from Demand Forecast Engine V8.5.8
   enhancedMAPE: number;
   wapeScore: number;
   excellentQualityPercentage: number;
@@ -70,13 +70,13 @@ interface QualityMetricsProps {
   refreshKey?: number;
 }
 
-// Enhanced MT Engine V8.5.8 Health Calculation
+// Enhanced Demand Forecast Engine V8.5.8 Health Calculation
 const calculateHealthMetrics = (data: QualityMetricsData): HealthMetric[] => {
   const healthMetrics: HealthMetric[] = [];
 
-  // 1. Enhanced Overall Quality Health (using Enhanced MT Engine V8.5.8)
+  // 1. Enhanced Overall Quality Health (using Enhanced Demand Forecast Engine V8.5.8)
   let qualityStatus: 'healthy' | 'warning' | 'critical' = 'healthy';
-  let qualityMessage = 'Enhanced MT Engine V8.5.8 performing excellently';
+  let qualityMessage = 'Enhanced Demand Forecast Engine V8.5.8 performing excellently';
   let qualityAction = 'Continue monitoring enhanced forecasting';
   
   // Use enhanced quality grade for better assessment
@@ -86,11 +86,11 @@ const calculateHealthMetrics = (data: QualityMetricsData): HealthMetric[] => {
   if (enhancedScore < 50) {
     qualityStatus = 'critical';
     qualityMessage = 'Enhanced engine quality below expectations';
-    qualityAction = 'Review Enhanced MT Engine V8.5.8 parameters';
+    qualityAction = 'Review Enhanced Demand Forecast Engine V8.5.8 parameters';
   } else if (enhancedScore < 75) {
     qualityStatus = 'warning';
     qualityMessage = 'Enhanced quality could be improved';
-    qualityAction = 'Fine-tune Enhanced MT Engine V8.5.8 settings';
+    qualityAction = 'Fine-tune Enhanced Demand Forecast Engine V8.5.8 settings';
   }
 
   healthMetrics.push({
@@ -105,8 +105,8 @@ const calculateHealthMetrics = (data: QualityMetricsData): HealthMetric[] => {
 
   // 2. Enhanced Forecast Accuracy Health (Enhanced MAPE + WAPE)
   let accuracyStatus: 'healthy' | 'warning' | 'critical' = 'healthy';
-  let accuracyMessage = 'Enhanced MT Engine V8.5.8 accuracy is excellent';
-  let accuracyAction = 'Maintain Enhanced MT Engine V8.5.8 settings';
+  let accuracyMessage = 'Enhanced Demand Forecast Engine V8.5.8 accuracy is excellent';
+  let accuracyAction = 'Maintain Enhanced Demand Forecast Engine V8.5.8 settings';
   
   // Use Enhanced MAPE for better accuracy assessment
   const enhancedMAPE = data.enhancedMAPE || data.overallMAPE;
@@ -114,11 +114,11 @@ const calculateHealthMetrics = (data: QualityMetricsData): HealthMetric[] => {
   if (enhancedMAPE > 40) {
     accuracyStatus = 'critical';
     accuracyMessage = 'Enhanced MAPE indicates accuracy issues';
-    accuracyAction = 'Review Enhanced MT Engine V8.5.8 parameters';
+    accuracyAction = 'Review Enhanced Demand Forecast Engine V8.5.8 parameters';
   } else if (enhancedMAPE > 25) {
     accuracyStatus = 'warning';
     accuracyMessage = 'Enhanced MAPE could be improved';
-    accuracyAction = 'Fine-tune Enhanced MT Engine V8.5.8';
+    accuracyAction = 'Fine-tune Enhanced Demand Forecast Engine V8.5.8';
   }
 
   healthMetrics.push({
@@ -156,9 +156,9 @@ const calculateHealthMetrics = (data: QualityMetricsData): HealthMetric[] => {
     percentage: Math.max(0, 100 - data.qaFlaggedPercentage)
   });
 
-  // 4. Enhanced Forecast Variability (MT Engine V8.5.8 Improvement)
+  // 4. Enhanced Forecast Variability (Demand Forecast Engine V8.5.8 Improvement)
   let flatStatus: 'healthy' | 'warning' | 'critical' = 'healthy';
-  let flatMessage = 'Enhanced MT Engine V8.5.8 variability excellent';
+  let flatMessage = 'Enhanced Demand Forecast Engine V8.5.8 variability excellent';
   let flatAction = 'Enhanced variation enforcement working';
   
   // Enhanced flat forecast detection with improved thresholds
@@ -168,11 +168,11 @@ const calculateHealthMetrics = (data: QualityMetricsData): HealthMetric[] => {
   if (enhancedFlatRate > 25) {
     flatStatus = 'critical';
     flatMessage = 'Enhanced flat forecast reduction needed';
-    flatAction = 'Check Enhanced MT Engine V8.5.8 variation enforcement';
+    flatAction = 'Check Enhanced Demand Forecast Engine V8.5.8 variation enforcement';
   } else if (enhancedFlatRate > 15) {
     flatStatus = 'warning';
     flatMessage = 'Enhanced variability could be improved';
-    flatAction = 'Fine-tune Enhanced MT Engine V8.5.8 parameters';
+    flatAction = 'Fine-tune Enhanced Demand Forecast Engine V8.5.8 parameters';
   }
 
   healthMetrics.push({

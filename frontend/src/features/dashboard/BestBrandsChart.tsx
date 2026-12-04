@@ -1,5 +1,5 @@
 /**
- * Enhanced MT Engine V8.5.8 Best Performing Brands Chart - Displays top performing brands with Enhanced Engine metrics
+ * Enhanced Demand Forecast Engine V8.5.8 Best Performing Brands Chart - Displays top performing brands with Enhanced Engine metrics
  */
 import React, { useState, useEffect } from 'react';
 import {
@@ -160,17 +160,17 @@ export default function BestBrandsChart({ limit = 8, refreshKey }: BestBrandsCha
             Best Performing Brands
             <Badge variant="secondary" className="bg-amber-100 text-amber-800 border-amber-200 ml-2">
               <Zap className="h-3 w-3 mr-1" />
-              Enhanced MT Engine V8.5.8
+              Enhanced Demand Forecast Engine V8.5.8
             </Badge>
           </CardTitle>
           <CardDescription>
-            Loading Enhanced MT Engine V8.5.8 brand performance analysis...
+            Loading Enhanced Demand Forecast Engine V8.5.8 brand performance analysis...
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center justify-center h-48 gap-3">
             <RefreshCw className="h-8 w-8 animate-spin text-amber-600" />
-            <span className="text-muted-foreground font-medium">Analyzing brand performance with Enhanced MT Engine V8.5.8...</span>
+            <span className="text-muted-foreground font-medium">Analyzing brand performance with Enhanced Demand Forecast Engine V8.5.8...</span>
           </div>
         </CardContent>
       </Card>
@@ -346,7 +346,7 @@ export default function BestBrandsChart({ limit = 8, refreshKey }: BestBrandsCha
                           <p className="text-xs">
                             <strong>Total Sales Volume: {formatVolume(brand.totalSales)}</strong><br/>
                             Historical sales units across all brand SKUs<br/>
-                            Key input for Enhanced MT Engine forecasting
+                            Key input for Enhanced Demand Forecast Engine forecasting
                           </p>
                         </TooltipContent>
                       </Tooltip>

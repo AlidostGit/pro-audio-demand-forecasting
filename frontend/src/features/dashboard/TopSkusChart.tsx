@@ -1,5 +1,5 @@
 /**
- * Enhanced MT Engine V8.5.8 Top SKUs Chart - Displays top performing SKUs by volume with Enhanced Engine metrics
+ * Enhanced Demand Forecast Engine V8.5.8 Top SKUs Chart - Displays top performing SKUs by volume with Enhanced Engine metrics
  */
 import React, { useState, useEffect } from 'react';
 import {
@@ -277,7 +277,7 @@ export default function TopSkusChart({ limit = 10, refreshKey }: TopSkusChartPro
                       </TooltipTrigger>
                       <TooltipContent className="max-w-xs">
                         <p className="text-xs">
-                          <strong>Enhanced MT Engine V8.5.8 Forecast</strong><br/>
+                          <strong>Enhanced Demand Forecast Engine V8.5.8 Forecast</strong><br/>
                           Individual SKU volume prediction<br/>
                           Based on: Historical patterns + Seasonal analysis + Quality assessment
                         </p>
@@ -303,7 +303,7 @@ export default function TopSkusChart({ limit = 10, refreshKey }: TopSkusChartPro
                       </TooltipTrigger>
                       <TooltipContent className="max-w-xs">
                         <p className="text-xs">
-                          <strong>Enhanced MT Engine V8.5.8 Confidence</strong><br/>
+                          <strong>Enhanced Demand Forecast Engine V8.5.8 Confidence</strong><br/>
                           Data history + Tier classification + Pattern stability<br/>
                           Higher % = more reliable forecast
                         </p>

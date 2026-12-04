@@ -22,11 +22,11 @@ logger = logging.getLogger(__name__)
 
 
 # ============================================================================
-# HELPER CLASSES FROM MT ENGINE V8.5.8
+# HELPER CLASSES FROM DEMAND FORECAST ENGINE V8.5.8
 # ============================================================================
 
 class SeasonalityDetector:
-    """Detect and calculate seasonal patterns - from MT Engine V8.5.8"""
+    """Detect and calculate seasonal patterns - from Demand Forecast Engine V8.5.8"""
     
     def __init__(self):
         self.logger = logger
@@ -365,7 +365,7 @@ class CrisisDetector:
 
 
 class SKUParser:
-    """Parse SKU code to extract brand/category - from MT Engine V8.5.8"""
+    """Parse SKU code to extract brand/category - from Demand Forecast Engine V8.5.8"""
     
     @staticmethod
     def parse_sku(sku_code: str) -> Dict:
@@ -413,7 +413,7 @@ class SKUParser:
 
 
 class IntermittencyDetector:
-    """Detect intermittent demand patterns - from MT Engine V8.5.8"""
+    """Detect intermittent demand patterns - from Demand Forecast Engine V8.5.8"""
     
     @staticmethod
     def calculate_adi(monthly_data: pd.Series) -> float:
@@ -469,7 +469,7 @@ class IntermittencyDetector:
 
 
 class CrostonForecaster:
-    """Croston's method for intermittent demand - from MT Engine V8.5.8"""
+    """Croston's method for intermittent demand - from Demand Forecast Engine V8.5.8"""
     
     @staticmethod
     def forecast(monthly_data: pd.Series, horizon: int = 12, alpha: float = 0.1) -> List[float]:
@@ -525,7 +525,7 @@ class CrostonForecaster:
 
 class DualForecastEngineEnhanced:
     """
-    Production dual forecast engine integrating MT Engine V8.5.8 logic.
+    Production dual forecast engine integrating Demand Forecast Engine V8.5.8 logic.
     
     Generates:
     1. Demand Forecast (SALESSTATUS 1,2,3) - for manufacturing planning
@@ -761,7 +761,7 @@ class DualForecastEngineEnhanced:
         
         Tier classification determines MAPE targets and method selection priority.
         
-        Thresholds (from MT Engine V8.5.8):
+        Thresholds (from Demand Forecast Engine V8.5.8):
         - Flagship: Volume >= 1000 AND Months >= 8 (Target MAPE: 30%)
         - Core: Volume >= 100 AND Months >= 4 (Target MAPE: 45%)
         - LongTail: Everything else (Target MAPE: 70%)
@@ -891,7 +891,7 @@ class DualForecastEngineEnhanced:
         return "simple_average"
     
     # ========================================================================
-    # V5.0 FORECASTING METHODS (5 METHODS FROM MT ENGINE V8.5.8)
+    # V5.0 FORECASTING METHODS (5 METHODS FROM DEMAND FORECAST ENGINE V8.5.8)
     # ========================================================================
     
     def _forecast_minimal(self, monthly_data: pd.Series, sku_code: str) -> List[float]:
@@ -1169,7 +1169,7 @@ class DualForecastEngineEnhanced:
         
         This fixes the over/under-forecasting by applying appropriate variation caps.
         
-        DYNAMIC LIMITS (from MT Engine V8.5.8):
+        DYNAMIC LIMITS (from Demand Forecast Engine V8.5.8):
         - Volume <= 50: Limits (0.85, 1.15) = ±15% variation
         - Volume 50-200: Limits (0.75, 1.30) = ±30% variation
         - Volume 200-1000: Limits (0.65, 1.50) = ±50% variation
@@ -1420,7 +1420,7 @@ class DualForecastEngineEnhanced:
             product_attributes: Optional in-memory product attributes
         
         Returns:
-            List of 12 monthly forecast dictionaries
+            Current month and 12 future monthly forecast dictionaries
         """
         if historical_data is None:
             raise ValueError("Historical data must be supplied")
@@ -2661,5 +2661,5 @@ def generate_dual_forecasts_for_sku(
 
 if __name__ == "__main__":
     logger.info("DualForecastEngineEnhanced module loaded successfully")
-    logger.info("Production-ready dual forecast engine with MT Engine V8.5.8 integration")
+    logger.info("Production-ready dual forecast engine with Demand Forecast Engine V8.5.8 integration")
     logger.info("Uses a dual forecast strategy for demand and fulfillment")

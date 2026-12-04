@@ -1,5 +1,5 @@
 /**
- * Historical Sales Performance Chart - Enhanced MT Engine V8.5.8
+ * Historical Sales Performance Chart - Enhanced Demand Forecast Engine V8.5.8
  * Displays last 12 months of actual sales with optimized direct table query
  * OPTIMIZED: Direct table access (no views) for better performance
  */

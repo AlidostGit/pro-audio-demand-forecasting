@@ -1,5 +1,5 @@
 /**
- * Enhanced MT Engine V8.5.8 Data Integrity Alert Component
+ * Enhanced Demand Forecast Engine V8.5.8 Data Integrity Alert Component
  * Displays critical data contamination warnings
  */
 import React from 'react';
@@ -18,7 +18,7 @@ export default function DataIntegrityAlert({ onRefresh }: DataIntegrityAlertProp
       <AlertTriangle className="h-5 w-5 text-amber-600" />
       <AlertTitle className="text-amber-800 dark:text-amber-400 flex items-center gap-2">
         <Shield className="h-4 w-4" />
-        Data Integrity Alert - Enhanced MT Engine V8.5.8
+        Data Integrity Alert - Enhanced Demand Forecast Engine V8.5.8
         <Badge variant="outline" className="bg-amber-100 text-amber-800 border-amber-300">
           CRITICAL
         </Badge>

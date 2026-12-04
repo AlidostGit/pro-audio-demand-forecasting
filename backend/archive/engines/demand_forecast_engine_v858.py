@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MT Demand Forecasting System V8.5.8 Enhanced
+Demand Forecasting Engine V8.5.8 Enhanced
 Enhanced version with improved forecasting capabilities
 All original business logic preserved, enhanced base calculation for improved responsiveness
 """
@@ -1547,9 +1547,9 @@ class HistoricalWeightingCalculator:
             "older_weight": self.older_weight
         }
 
-class MTDemandForecastingV858Enhanced:
+class DemandForecastEngineV858Enhanced:
     """
-    MT Demand Forecasting System V8.5.8 Enhanced
+    Demand Forecasting Engine V8.5.8 Enhanced
     Enhanced version with improved forecasting capabilities
     """
     
@@ -1613,7 +1613,7 @@ class MTDemandForecastingV858Enhanced:
             "presales_enhanced_skus": 0  # NEW: Track SKUs with presales integration
         }
         
-        self.logger.info("MT Demand Forecasting System V8.5.8 Enhanced initialized")
+        self.logger.info("Demand Forecasting Engine V8.5.8 Enhanced initialized")
         if self.test_mode:
             self.logger.info("TEST MODE ENABLED - Comprehensive validation activated")
         if self.input_data is not None:
@@ -1627,10 +1627,10 @@ class MTDemandForecastingV858Enhanced:
     def update_qa_thresholds(self, thresholds: Dict[str, Dict[str, int]]) -> None:
         """Update QA thresholds dynamically from threshold service"""
         try:
-            # Convert threshold service format to MT engine format
+            # Convert threshold service format to demand forecast engine format
             new_tier_limits = {}
             
-            # Map threshold service tier names to MT engine tier names
+            # Map threshold service tier names to demand forecast engine tier names
             tier_mapping = {
                 'flagship': 'Flagship',
                 'core': 'Core', 
@@ -1653,7 +1653,7 @@ class MTDemandForecastingV858Enhanced:
     
     def _setup_logging(self) -> logging.Logger:
         """Setup clean logging without emojis or gimmicks"""
-        logger = logging.getLogger("MTDemandForecastingV858Enhanced")
+        logger = logging.getLogger("DemandForecastEngineV858Enhanced")
         logger.setLevel(logging.INFO)
         
         if not logger.handlers:
@@ -3183,7 +3183,7 @@ class MTDemandForecastingV858Enhanced:
                     try:
                         test_file.touch()
                         test_file.unlink()  # Delete test file
-                        output_file = output_path / "MT_Forecast_V8.5.8_Enhanced.xlsx"
+                        output_file = output_path / "Demand_Forecast_V8.5.8_Enhanced.xlsx"
                         self.logger.info(f"Using output directory: {output_dir}")
                         return str(output_file)
                     except Exception:
@@ -3193,7 +3193,7 @@ class MTDemandForecastingV858Enhanced:
         
         # Fallback to current directory
         self.logger.warning("Could not find writable output directory, using current directory")
-        return "MT_Forecast_V8.5.8_Enhanced.xlsx"
+        return "Demand_Forecast_V8.5.8_Enhanced.xlsx"
 
     def run_forecasting(self) -> str:
         """
@@ -3201,7 +3201,7 @@ class MTDemandForecastingV858Enhanced:
         """
         try:
             start_time = datetime.now()
-            self.logger.info("Starting MT Demand Forecasting System V8.5.8 Enhanced")
+            self.logger.info("Starting Demand Forecasting Engine V8.5.8 Enhanced")
             
             # Validate input data
             if self.input_data is None:
@@ -3258,7 +3258,7 @@ class MTDemandForecastingV858Enhanced:
                 
                 # DEBUG: Extra logging for sample SKUs
                 if sku_code in debug_skus:
-                    self.logger.info(f"=== DEBUG SKU {sku_code} at MT Engine ===")
+                    self.logger.info(f"=== DEBUG SKU {sku_code} at Demand Forecast Engine ===")
                     self.logger.info(f"  Rows in sku_data: {len(sku_data)}")
                     if len(sku_data) > 0:
                         # COMPREHENSIVE DEBUG for minimal method bug
@@ -3554,7 +3554,7 @@ class MTDemandForecastingV858Enhanced:
             execution_time = (end_time - start_time).total_seconds()
             
             self.logger.info("=" * 80)
-            self.logger.info("MT DEMAND FORECASTING SYSTEM V8.5.8 ENHANCED - EXECUTION COMPLETE")
+            self.logger.info("DEMAND FORECASTING ENGINE V8.5.8 ENHANCED - EXECUTION COMPLETE")
             self.logger.info("=" * 80)
             self.logger.info(f"Execution Time: {execution_time:.1f} seconds")
             self.logger.info(f"Processing Rate: {len(unique_skus) / execution_time:.1f} SKUs/second")
@@ -3585,7 +3585,7 @@ def run_with_manual_path(file_path: str):
     Helper function to run forecasting with manually specified file path
     """
     try:
-        forecaster = MTDemandForecastingV858Enhanced(test_mode=True, input_file_path=file_path)
+        forecaster = DemandForecastEngineV858Enhanced(test_mode=True, input_file_path=file_path)
         output_file = forecaster.run_forecasting()
         print(f"\nForecasting completed successfully!")
         print(f"Output file: {output_file}")
@@ -3601,7 +3601,7 @@ def run_with_auto_detection():
     Helper function to run forecasting with automatic file detection
     """
     try:
-        forecaster = MTDemandForecastingV858Enhanced(test_mode=True)
+        forecaster = DemandForecastEngineV858Enhanced(test_mode=True)
         output_file = forecaster.run_forecasting()
         print(f"\nForecasting completed successfully!")
         print(f"Output file: {output_file}")
@@ -3614,18 +3614,18 @@ def run_with_auto_detection():
 
 # Main execution
 if __name__ == "__main__":
-    print("MT Demand Forecasting System V8.5.8 Enhanced")
+    print("Demand Forecasting Engine V8.5.8 Enhanced")
     print("=" * 50)
     
     try:
         # Initialize and run forecasting
-        forecaster = MTDemandForecastingV858Enhanced(test_mode=False)
+        forecaster = DemandForecastEngineV858Enhanced(test_mode=False)
         output_file = forecaster.run_forecasting()
         
         print(f"\nSUCCESS: Forecasting completed!")
         print(f"Output file: {output_file}")
         print("\nTo run with a specific file:")
-        print("forecaster = MTDemandForecastingV858Enhanced(input_file_path='your_file.xlsx')")
+        print("forecaster = DemandForecastEngineV858Enhanced(input_file_path='your_file.xlsx')")
         print("output = forecaster.run_forecasting()")
         
     except Exception as e:

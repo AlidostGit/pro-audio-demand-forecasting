@@ -2,7 +2,7 @@
 Dual Forecast Engine - Standalone Implementation
 =================================================
 Independent engine for demand vs fulfillment forecasting.
-Does NOT depend on existing MT Engine to avoid circular imports.
+Does NOT depend on existing Demand Forecast Engine to avoid circular imports.
 
 Purpose:
 --------

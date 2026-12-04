@@ -1,6 +1,9 @@
 import unittest
 import logging
+import contextlib
+import io
 from datetime import datetime
+from pathlib import Path
 
 import pandas as pd
 from dateutil.relativedelta import relativedelta
@@ -9,10 +12,19 @@ from src.engines import DualForecastEngineEnhanced
 from archive.engines.category_baseline_forecaster import CategoryBaselineForecaster
 from archive.engines.dual_forecast_engine import DualForecastEngine
 from archive.engines.forecast_coordinator import DualForecastCoordinator
-from archive.engines.mt_engine_v858 import MTDemandForecastingV858Enhanced
+from archive.engines.demand_forecast_engine_v858 import DemandForecastEngineV858Enhanced
+from archive.engines.demand_forecast_engine_v858_category_enhanced import DemandForecastEngineV858CategoryEnhanced
 
 
 class OfflineEngineTests(unittest.TestCase):
+    def test_readme_example_runs(self):
+        readme = (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8")
+        example = readme.split("```python\n", 1)[1].split("\n```", 1)[0]
+        namespace = {}
+        with contextlib.redirect_stdout(io.StringIO()):
+            exec(compile(example, "README.md", "exec"), namespace)
+        self.assertEqual(len(namespace["forecasts"]), 13)
+
     def test_strategic_floor_uses_supplied_metrics(self):
         metrics = pd.DataFrame([
             {"SKU": "high", "Total_Volume_12M": 2200, "CV": 0.1, "Avg_Monthly_Volume": 200},
@@ -54,7 +66,7 @@ class OfflineEngineTests(unittest.TestCase):
             DualForecastEngineEnhanced().generate_forecast("SKU-1", "run-1", None)
 
     def test_archived_engine_uses_supplied_history_and_presales(self):
-        engine = MTDemandForecastingV858Enhanced(
+        engine = DemandForecastEngineV858Enhanced(
             months_history_by_sku={"sku": 8},
             presales_by_sku={"sku": {0: 12.0, 100: 25.0}},
         )
@@ -62,13 +74,19 @@ class OfflineEngineTests(unittest.TestCase):
         self.assertEqual(engine.get_presales_forecast("sku"), {0: 12.0})
 
     def test_archived_engine_uses_only_explicit_strategic_patterns(self):
-        self.assertEqual(MTDemandForecastingV858Enhanced().config["strategic_sku_patterns"], [])
-        engine = MTDemandForecastingV858Enhanced(strategic_sku_patterns=["EXAMPLE"])
+        self.assertEqual(DemandForecastEngineV858Enhanced().config["strategic_sku_patterns"], [])
+        engine = DemandForecastEngineV858Enhanced(strategic_sku_patterns=["EXAMPLE"])
         self.assertEqual(engine.config["strategic_sku_patterns"], ["EXAMPLE"])
 
     def test_coordinator_requires_capacity_configuration(self):
         with self.assertRaises(ValueError):
             DualForecastCoordinator({})
+        coordinator = DualForecastCoordinator({"Default": 100})
+        self.assertIsInstance(coordinator.demand_forecast_engine, DemandForecastEngineV858Enhanced)
+
+    def test_category_enhanced_engine_uses_renamed_base_engine(self):
+        engine = DemandForecastEngineV858CategoryEnhanced()
+        self.assertIsInstance(engine, DemandForecastEngineV858Enhanced)
 
     def test_archived_category_forecast_uses_supplied_family_data(self):
         family = "brand-model"
